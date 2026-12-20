@@ -1,15 +1,15 @@
+import { servicePages } from './servicePages.js'
+
 export const serviceOptions = [
-  'Residential Vastu',
-  'Commercial Vastu',
-  'Property Purchase Consultation',
-  'Aura Scanning',
-  'Chakra Balancing',
-  'Astrology / Kundli Analysis',
-  'Numerology',
-  'Gemstone Guidance',
-  'Logo Design (Numerology)',
-  'Family Counseling & Coaching',
+  ...servicePages.map((p) => p.name),
+  'Family Counselling & Coaching',
   'Combo Package',
-  'Certification Program',
+  'Vastu Course / Certification',
   'Other',
 ]
+
+export const propertyTypes = ['Flat', 'Bungalow / Row house', 'Office / Shop', 'Factory / Industrial', 'Plot', 'Not applicable']
+
+export const modeOptions = ['Site visit', 'Online (video call)', 'Not sure yet']
+
+export const timeOptions = ['Morning', 'Afternoon', 'Evening', 'Any time']

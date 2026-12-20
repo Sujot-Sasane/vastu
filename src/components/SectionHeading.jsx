@@ -11,15 +11,26 @@ export default function SectionHeading({
   const alignment = align === 'left' ? 'items-start text-left' : 'items-center text-center'
 
   return (
-    <Reveal className={`flex flex-col gap-5 ${alignment} ${className}`}>
+    <Reveal className={`flex flex-col gap-4 ${alignment} ${className}`}>
       {eyebrow && (
-        <span className={`eyebrow ${dark ? 'eyebrow-dark' : ''}`}>{eyebrow}</span>
+        <span
+          className={`text-sm font-bold uppercase tracking-[0.2em] ${dark ? 'text-gold-300' : 'text-gold-700'}`}
+        >
+          {eyebrow}
+        </span>
       )}
-      <h2 className="text-balance font-serif text-4xl leading-[1.1] text-deep-900 sm:text-5xl lg:text-[3.5rem]">
+      <h2
+        className={`text-balance font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl ${
+          dark ? 'text-ivory-50' : 'text-heading'
+        }`}
+      >
         {title}
       </h2>
+      <div className="gold-rule w-16" />
       {subtitle && (
-        <p className="max-w-2xl text-balance text-lg leading-relaxed text-deep-700 sm:text-xl">
+        <p
+          className={`max-w-2xl text-balance text-base sm:text-lg ${dark ? 'text-ivory-100/85' : 'text-brown-800'}`}
+        >
           {subtitle}
         </p>
       )}

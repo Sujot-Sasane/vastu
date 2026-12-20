@@ -1,26 +1,26 @@
 export const whyChooseUs = [
   {
-    title: 'Personalized Consultations',
-    description: 'Tailored to your unique situation',
+    title: 'Zero demolition',
+    description: 'Practical remedies that work without breaking walls',
   },
   {
-    title: 'Practical Recommendations',
-    description: 'No major structural changes needed',
+    title: 'Person, home and workplace together',
+    description: 'We look at you, your home and your office or factory as one picture',
   },
   {
-    title: 'Integrated Expertise',
-    description: 'Vastu + Astrology + Energy under one roof',
+    title: 'Remedies checked, not piled on',
+    description: 'Chosen from your own pattern and checked before they are trusted',
   },
   {
-    title: 'Residential & Commercial',
-    description: 'Homes, offices, factories & more',
+    title: 'Vastu + Astrology + Energy',
+    description: 'Integrated expertise under one roof',
   },
   {
-    title: 'Certified Training Programs',
-    description: 'Learn and build your own practice',
+    title: 'Transparent fees',
+    description: 'Consultation fees listed openly; remedies charged separately',
   },
   {
-    title: 'Ethical & Professional',
-    description: 'Transparent, honest, purpose-driven',
+    title: 'Marathi, Hindi, English',
+    description: 'On site in Pune and PCMC, online across India and abroad',
   },
 ]

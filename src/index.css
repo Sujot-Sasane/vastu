@@ -1,32 +1,34 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Brand look from the brief: cream background, copper-to-maroon headings,
+     gold rules, italic Cormorant headings, Lato body. */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Lato', system-ui, sans-serif;
 
-  /* Deep indigo — night sky, used for dark sections and primary text */
-  --color-ink: #0c0f24;
-  --color-deep-900: #151935;
-  --color-deep-800: #252a52;
-  --color-deep-700: #383e70;
-  --color-deep-600: #4d548f;
+  --color-ink: #1f0c05;
+  --color-brown-900: #2e1208;
+  --color-brown-800: #4a2412;
+  --color-brown-700: #6b3417;
+  --color-brown-600: #8a4a22;
 
-  /* Saffron — the accent */
-  --color-saffron-700: #a14b08;
-  --color-saffron-600: #c25f10;
-  --color-saffron-500: #e57c1f;
-  --color-saffron-400: #f09440;
-  --color-saffron-300: #f7b56e;
-  --color-saffron-200: #fcdcb5;
+  --color-copper: #b5541d;
+  --color-maroon: #7a2e12;
 
-  /* Warm paper neutrals */
-  --color-ivory-50: #fbf8f3;
-  --color-ivory-100: #f4eee4;
-  --color-cream-200: #efe5d5;
-  --color-beige-300: #e4d9c7;
+  --color-gold-700: #6e5a3e;
+  --color-gold-600: #9c7c1a;
+  --color-gold-500: #c9a227;
+  --color-gold-400: #d6b34a;
+  --color-gold-300: #e5ca7a;
+  --color-gold-200: #efdfae;
 
-  --animate-marquee: marquee 40s linear infinite;
+  --color-ivory-50: #fbf3e3;
+  --color-ivory-100: #f5e8cf;
+  --color-cream-200: #efdfbf;
+  --color-beige-300: #e0cca3;
+
+  --animate-marquee: marquee 90s linear infinite;
   --animate-rise: rise 12s ease-in infinite;
   --animate-shimmer: shimmer 5s linear infinite;
   --animate-slow-spin: spin 90s linear infinite;
@@ -75,10 +77,10 @@
   body {
     margin: 0;
     background-color: var(--color-ivory-50);
-    color: var(--color-deep-900);
+    color: var(--color-brown-900);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -93,9 +95,14 @@
   h3,
   h4 {
     font-family: var(--font-serif);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  h1,
+  h2 {
+    font-style: italic;
   }
 
   a,
@@ -104,7 +111,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-saffron-500);
+    outline: 2px solid var(--color-gold-500);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -112,7 +119,7 @@
 
 @layer utilities {
   .text-shimmer {
-    background: linear-gradient(90deg, var(--color-ivory-50) 0%, var(--color-saffron-300) 25%, var(--color-ivory-50) 50%, var(--color-saffron-300) 75%, var(--color-ivory-50) 100%);
+    background: linear-gradient(90deg, var(--color-ivory-50) 0%, var(--color-gold-300) 25%, var(--color-ivory-50) 50%, var(--color-gold-300) 75%, var(--color-ivory-50) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -135,44 +142,22 @@
     transition: transform 0.7s ease;
   }
 
-  .accent-rule {
-    height: 3px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, var(--color-saffron-500), var(--color-saffron-300));
+  /* Copper-to-maroon heading ink for light (cream) sections. */
+  .text-heading {
+    background: linear-gradient(100deg, var(--color-copper), var(--color-maroon));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  /* Small pill label above section titles */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--color-saffron-500) 30%, transparent);
-    background: color-mix(in srgb, var(--color-saffron-200) 45%, transparent);
-    padding: 0.35rem 0.9rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--color-saffron-700);
-  }
-  .eyebrow::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: var(--color-saffron-500);
-  }
-  .eyebrow-dark {
-    border-color: color-mix(in srgb, var(--color-saffron-300) 35%, transparent);
-    background: color-mix(in srgb, var(--color-saffron-300) 12%, transparent);
-    color: var(--color-saffron-300);
-  }
-
-  .card {
-    border-radius: 1.25rem;
-    border: 1px solid color-mix(in srgb, var(--color-beige-300) 80%, transparent);
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(21, 25, 53, 0.04), 0 8px 24px -12px rgba(21, 25, 53, 0.12);
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold-500) 50%,
+      transparent
+    );
   }
 
   .text-balance {

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { siteUrl, pages, notFound, jsonLd } from '../data/seo'
+import { absUrl, pages, notFound, jsonLd } from '../data/seo'
 
 function setMeta(selector, attr, value, create) {
   let el = document.head.querySelector(selector)
@@ -15,7 +15,7 @@ function setMeta(selector, attr, value, create) {
 export default function Seo({ path, missing = false }) {
   useEffect(() => {
     const p = missing ? notFound : pages[path]
-    const url = `${siteUrl}${path === '/' ? '/' : path}`
+    const url = absUrl(path)
     document.title = p.title
     const m = (name, content, prop = 'name') =>
       setMeta(`meta[${prop}="${name}"]`, 'content', content, {
@@ -23,7 +23,7 @@ export default function Seo({ path, missing = false }) {
         attrs: { [prop]: name },
       })
     m('description', p.description)
-    m('robots', missing ? 'noindex, follow' : 'index, follow, max-image-preview:large')
+    m('robots', missing || p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
     m('og:title', p.title, 'property')
     m('og:description', p.description, 'property')
     m('og:url', url, 'property')
