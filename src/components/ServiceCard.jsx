@@ -12,24 +12,26 @@ const iconMap = {
 }
 
 export default function ServiceCard({ service, delay = 0 }) {
-  const Icon = iconMap[service.id] ?? IconVastu
+  const Icon = iconMap[service.icon] ?? IconVastu
+  const price = service.fromPrice.startsWith('₹') ? `From ${service.fromPrice}` : service.fromPrice
 
   return (
     <Reveal delay={delay} className="h-full">
       <TiltCard>
-      <Link
-        to="/services#fees"
-        className="group flex h-full flex-col gap-4 rounded-md border border-beige-300 bg-ivory-50 p-7 transition-all hover:-translate-y-1 hover:border-gold-500 hover:shadow-lg"
-      >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brown-900 text-gold-300">
-          <Icon className="h-8 w-8" />
-        </span>
-        <h3 className="font-serif text-2xl text-brown-900">{service.name}</h3>
-        <p className="text-base leading-relaxed text-brown-800">{service.description}</p>
-        <span className="mt-auto text-base font-medium text-gold-700 group-hover:underline">
-          See fees &rarr;
-        </span>
-      </Link>
+        <Link
+          to={`/${service.slug}`}
+          className="group flex h-full flex-col gap-4 rounded-md border border-beige-300 bg-ivory-50 p-7 transition-all hover:-translate-y-1 hover:border-gold-500 hover:shadow-lg"
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brown-900 text-gold-300">
+            <Icon className="h-8 w-8" />
+          </span>
+          <h3 className="font-serif text-2xl font-bold text-maroon">{service.name}</h3>
+          <p className="text-base leading-relaxed text-brown-800">{service.summary}</p>
+          <div className="mt-auto flex items-baseline justify-between gap-3 border-t border-beige-300 pt-4">
+            <span className="font-serif text-xl font-bold text-copper">{price}</span>
+            <span className="text-sm font-bold text-gold-700 group-hover:underline">Learn more &rarr;</span>
+          </div>
+        </Link>
       </TiltCard>
     </Reveal>
   )

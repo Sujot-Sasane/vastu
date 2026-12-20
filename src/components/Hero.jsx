@@ -1,8 +1,9 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { CompassMark, VastuGrid } from './VastuMotif'
 import GoldDust from './GoldDust'
+import { BookButton, WhatsappButton } from './Buttons'
+import { contact } from '../data/contact'
 
 export default function Hero() {
   const sectionRef = useRef(null)
@@ -20,7 +21,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex h-[100svh] min-h-[640px] w-full items-center overflow-hidden bg-brown-900"
+      className="relative flex min-h-[100svh] py-28 w-full items-center overflow-hidden bg-brown-900"
     >
       <motion.div style={{ y: backdropY }} className="absolute inset-0 h-full w-full">
         <HeroBackdrop />
@@ -47,53 +48,55 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6 inline-block text-xs uppercase tracking-[0.35em] text-gold-300"
+          className="mb-6 inline-block text-xs uppercase tracking-[0.3em] text-gold-300"
         >
-          Vastu Consultant in Pune &bull; Astrology &bull; Aura Healing
+          {contact.subline}
         </motion.span>
 
-        <h1 className="font-serif text-4xl leading-[1.12] text-ivory-50 sm:text-6xl lg:text-7xl">
-          {['Transform Your Space,', 'Energy & Destiny'].map((line, i) => (
-            <motion.span
-              key={line}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.25 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className={`block ${i === 1 ? 'text-shimmer' : ''}`}
-            >
-              {line}
-            </motion.span>
-          ))}
-        </h1>
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="font-serif text-4xl leading-[1.1] text-ivory-50 sm:text-6xl lg:text-7xl"
+        >
+          <span className="block">Vastu Consultant in Pune</span>
+          <span className="sr-only"> — </span>
+          <span className="text-shimmer mt-2 block text-3xl sm:text-5xl lg:text-6xl">
+            SukhVastu by Prashant Mane
+          </span>
+        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-7 max-w-xl text-balance text-base text-ivory-100/85 sm:text-lg"
+          className="mx-auto mt-7 max-w-xl text-balance font-serif text-xl italic text-ivory-100 sm:text-2xl"
         >
-          Creating Harmony, Prosperity &amp; Positive Energy Through Ancient Wisdom
+          {contact.tagline}
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.78, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <Link
-            to="/services"
-            className="w-full rounded-full border border-ivory-100/70 px-9 py-3.5 text-sm uppercase tracking-[0.16em] text-ivory-50 transition-colors hover:border-gold-300 hover:text-gold-300 sm:w-auto"
-          >
-            Explore Services
-          </Link>
-          <Link
-            to="/contact"
-            className="btn-shine w-full rounded-full border border-gold-400 bg-gold-500 px-9 py-3.5 text-sm uppercase tracking-[0.16em] text-brown-900 transition-colors hover:bg-transparent hover:text-gold-300 sm:w-auto"
-          >
-            Book a Consultation
-          </Link>
+          <BookButton />
+          <WhatsappButton text="Hi, I want to book a Vastu consultation." />
         </motion.div>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 1 }}
+          className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-bold uppercase tracking-[0.12em] text-gold-300"
+        >
+          <li>{contact.experience}</li>
+          <li aria-hidden="true" className="hidden sm:block">·</li>
+          <li>{contact.clientsGuided} homes &amp; businesses guided</li>
+          <li aria-hidden="true" className="hidden sm:block">·</li>
+          <li>Online across India</li>
+        </motion.ul>
       </motion.div>
 
       <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center">

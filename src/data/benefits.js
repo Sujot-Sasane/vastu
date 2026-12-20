@@ -1,43 +1,9 @@
-export const benefitGroups = [
-  {
-    id: 'vastu-consultation',
-    title: 'Vastu Consultation',
-    items: [
-      'Peace & positivity within the family',
-      'Better flow of opportunities & financial growth',
-      'Reduced financial blockages & expenses',
-      'Enhanced career & business progress',
-      'Better sleep quality & emotional balance',
-    ],
-  },
-  {
-    id: 'astrology-consultation',
-    title: 'Astrology Consultation',
-    items: [
-      'Career, business & relationship guidance',
-      'Understanding favourable periods & timing',
-      'Financial planning & personal growth',
-      'Muhurat selection for important events',
-    ],
-  },
-  {
-    id: 'aura-energy-assessment',
-    title: 'Aura & Energy Assessment',
-    items: [
-      'Aura energy & chakra assessment',
-      'Emotional clarity & stress reduction',
-      'Improved focus & productivity',
-      'Spiritual wellness & energy optimisation',
-    ],
-  },
-  {
-    id: 'family-counseling',
-    title: 'Family Counseling & Coaching',
-    items: [
-      'Personalized one-on-one coaching sessions',
-      'Family conflict resolution & harmony building',
-      'Emotional well-being & life guidance',
-      'Goal setting & personal transformation',
-    ],
-  },
+// Phrased as areas of guidance, not promised outcomes (brief §2, item 14).
+export const problemAreas = [
+  { title: 'Money flow', description: 'When income comes in but does not stay, or expenses keep appearing.' },
+  { title: 'Career & business growth', description: 'When orders, promotions or progress keep stalling.' },
+  { title: 'Family harmony', description: 'When arguments, distance or stress keep returning at home.' },
+  { title: 'Energy of the home', description: 'When the home feels heavy, restless or hard to rest in.' },
+  { title: 'Buying the right property', description: 'Before you sign for a flat, plot or office.' },
+  { title: 'Auspicious timing', description: 'Choosing a Muhurat for a wedding, griha pravesh or launch.' },
 ]
